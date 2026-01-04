@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Village - Community Sitting App</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier Prime', monospace;
+            background: #f4f1e8;
+            color: #2c2c2c;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: #2c2c2c;
+            color: #f4f1e8;
+            border-bottom: 4px solid #d4a574;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-family: 'Special Elite', cursive;
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+        }
+        
+        .tagline {
+            font-style: italic;
+            opacity: 0.9;
+            letter-spacing: 2px;
+        }
+        
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .paper {
+            background: white;
+            padding: 40px;
+            margin: 30px auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            border: 1px solid #d4a574;
+            position: relative;
+        }
+        
+        .paper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 40px;
+            width: 2px;
+            height: 100%;
+            background: #e8d5c4;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            padding-left: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9em;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #2c2c2c;
+            background: #fafaf8;
+            font-family: 'Courier Prime', monospace;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            background: white;
+            border-color: #d4a574;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        button {
+            background: #2c2c2c;
+            color: #f4f1e8;
+            border: 3px solid #2c2c2c;
+            padding: 15px 40px;
+            font-family: 'Special Elite', cursive;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 10px 5px;
+        }
+        
+        button:hover {
+            background: #d4a574;
+            border-color: #d4a574;
+            color: #2c2c2c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        button.secondary {
+            background: white;
+            color: #2c2c2c;
+            border-color: #2c2c2c;
+        }
+        
+        button.secondary:hover {
+            background: #f4f1e8;
+        }
+        
+        .user-info {
+            background: #2c2c2c;
+            color: #f4f1e8;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid #d4a574;
+        }
+        
+        .user-info h2 {
+            font-family: 'Special Elite', cursive;
+            margin-bottom: 10px;
+        }
+        
+        .access-code {
+            background: #d4a574;
+            color: #2c2c2c;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 1.2em;
+            text-align: center;
+            font-weight: bold;
+            letter-spacing: 3px;
+            border: 2px dashed #2c2c2c;
+        }
+        
+        .opportunity-card {
+            background: white;
+            border: 2px solid #2c2c2c;
+            padding: 25px;
+            margin-bottom: 20px;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .opportunity-card::after {
+            content: '📌';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-size: 2em;
+        }
+        
+        .opportunity-header {
+            border-bottom: 2px solid #e8d5c4;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .opportunity-title {
+            font-family: 'Special Elite', cursive;
+            font-size: 1.4em;
+            margin-bottom: 5px;
+        }
+        
+        .opportunity-type {
+            display: inline-block;
+            background: #2c2c2c;
+            color: #f4f1e8;
+            padding: 5px 15px;
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .opportunity-details {
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+        
+        .detail-line {
+            margin: 8px 0;
+        }
+        
+        .detail-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 120px;
+        }
+        
+        .sitter-status {
+            background: #f4f1e8;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 4px solid #d4a574;
+        }
+        
+        .claimed-by {
+            color: #2c2c2c;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .available {
+            color: #5a7d5a;
+            font-weight: bold;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        
+        .tab-buttons button {
+            flex: 1;
+            max-width: 250px;
+        }
+        
+        .tab-buttons button.active {
+            background: #d4a574;
+            color: #2c2c2c;
+        }
+        
+        .notification {
+            background: #d4a574;
+            color: #2c2c2c;
+            padding: 15px;
+            margin: 20px 0;
+            border: 2px solid #2c2c2c;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+            font-style: italic;
+        }
+        
+        .empty-state::before {
+            content: '📋';
+            display: block;
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .radio-option input[type="radio"] {
+            width: auto;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .paper {
+                padding: 20px;
+            }
+            
+            .tab-buttons {
+                flex-direction: column;
+            }
+            
+            .tab-buttons button {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏡 My Village</h1>
+        <p class="tagline">It takes a village to raise a child (or pet)</p>
+    </header>
+
+    <div class="container">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="screen active">
+            <div class="paper">
+                <h2 style="font-family: 'Special Elite', cursive; margin-bottom: 30px; text-align: center;">Welcome to the Village</h2>
+                
+                <div class="form-group">
+                    <label>I am a...</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="roleParent" name="role" value="parent" checked>
+                            <label for="roleParent" style="margin: 0; text-transform: none;">Parent</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="roleVillager" name="role" value="villager">
+                            <label for="roleVillager" style="margin: 0; text-transform: none;">Village Member (Sitter)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginName">Your Name</label>
+                    <input type="text" id="loginName" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group" id="accessCodeGroup" style="display: none;">
+                    <label for="accessCode">Access Code</label>
+                    <input type="text" id="accessCode" placeholder="Enter the code given by parent">
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button onclick="login()">Enter the Village</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parent Dashboard -->
+        <div id="parentDashboard" class="screen">
+            <div class="user-info">
+                <h2>Parent Dashboard</h2>
+                <p>Welcome, <span id="parentName"></span>!</p>
+                <div class="access-code" id="parentCode"></div>
+                <p style="text-align: center; margin-top: 10px;">Share this code with your village members</p>
+            </div>
+
+            <div class="tab-buttons">
+                <button class="active" onclick="showParentTab('create')">Create Opportunity</button>
+                <button onclick="showParentTab('manage')">My Opportunities</button>
+            </div>
+
+            <div id="createTab" class="tab-content">
+                <div class="paper">
+                    <h3 style="font-family: 'Special Elite', cursive; margin-bottom: 25px;">Request Sitting Help</h3>
+                    
+                    <div class="form-group">
+                        <label>Type of Sitting</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="typeBaby" name="sittingType" value="baby" checked>
+                                <label for="typeBaby" style="margin: 0; text-transform: none;">Baby/Child</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="typePet" name="sittingType" value="pet">
+                                <label for="typePet" style="margin: 0; text-transform: none;">Pet</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="childName">Name (Baby/Pet)</label>
+                        <input type="text" id="childName" placeholder="Enter name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sitDate">Date Needed</label>
+                        <input type="date" id="sitDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sitTime">Time</label>
+                        <input type="text" id="sitTime" placeholder="e.g., 2:00 PM - 6:00 PM">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sitNotes">Additional Notes</label>
+                        <textarea id="sitNotes" placeholder="Any special instructions, preferences, or details..."></textarea>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button onclick="createOpportunity()">Post Opportunity</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="manageTab" class="tab-content" style="display: none;">
+                <div id="parentOpportunities"></div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- Villager Dashboard -->
+        <div id="villagerDashboard" class="screen">
+            <div class="user-info">
+                <h2>Village Member Dashboard</h2>
+                <p>Welcome, <span id="villagerName"></span>!</p>
+                <p>You're part of <span id="villagerFamily"></span>'s village</p>
+            </div>
+
+            <div id="notifications"></div>
+
+            <div class="tab-buttons">
+                <button class="active" onclick="showVillagerTab('available')">Available</button>
+                <button onclick="showVillagerTab('myclaims')">My Commitments</button>
+            </div>
+
+            <div id="availableTab" class="tab-content">
+                <div id="availableOpportunities"></div>
+            </div>
+
+            <div id="myClaimsTab" class="tab-content" style="display: none;">
+                <div id="myClaimedOpportunities"></div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('villageUsers') || '{}');
+        let opportunities = JSON.parse(localStorage.getItem('villageOpportunities') || '[]');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            const roleRadios = document.querySelectorAll('input[name="role"]');
+            roleRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    document.getElementById('accessCodeGroup').style.display = 
+                        this.value === 'villager' ? 'block' : 'none';
+                });
+            });
+        });
+
+        function generateAccessCode() {
+            return Math.random().toString(36).substring(2, 8).toUpperCase();
+        }
+
+        function login() {
+            const name = document.getElementById('loginName').value.trim();
+            const role = document.querySelector('input[name="role"]:checked').value;
+            const accessCode = document.getElementById('accessCode').value.trim().toUpperCase();
+
+            if (!name) {
+                alert('Please enter your name');
+                return;
+            }
+
+            if (role === 'parent') {
+                // Create or login parent
+                let userCode = generateAccessCode();
+                
+                // Check if user exists
+                const existingUser = Object.values(users).find(u => u.name === name && u.role === 'parent');
+                if (existingUser) {
+                    userCode = existingUser.code;
+                } else {
+                    users[userCode] = {
+                        name: name,
+                        role: 'parent',
+                        code: userCode
+                    };
+                    localStorage.setItem('villageUsers', JSON.stringify(users));
+                }
+
+                currentUser = { name, role, code: userCode };
+                showParentDashboard();
+            } else {
+                // Villager login
+                if (!accessCode) {
+                    alert('Please enter the access code');
+                    return;
+                }
+
+                const parentUser = users[accessCode];
+                if (!parentUser) {
+                    alert('Invalid access code');
+                    return;
+                }
+
+                currentUser = { 
+                    name, 
+                    role: 'villager', 
+                    code: accessCode,
+                    parentName: parentUser.name
+                };
+                showVillagerDashboard();
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('loginScreen').classList.add('active');
+            document.getElementById('loginName').value = '';
+            document.getElementById('accessCode').value = '';
+        }
+
+        function showParentDashboard() {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('parentDashboard').classList.add('active');
+            document.getElementById('parentName').textContent = currentUser.name;
+            document.getElementById('parentCode').textContent = `CODE: ${currentUser.code}`;
+            showParentTab('create');
+        }
+
+        function showVillagerDashboard() {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('villagerDashboard').classList.add('active');
+            document.getElementById('villagerName').textContent = currentUser.name;
+            document.getElementById('villagerFamily').textContent = currentUser.parentName;
+            loadAvailableOpportunities();
+            showVillagerTab('available');
+        }
+
+        function showParentTab(tab) {
+            document.querySelectorAll('#parentDashboard .tab-buttons button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('createTab').style.display = tab === 'create' ? 'block' : 'none';
+            document.getElementById('manageTab').style.display = tab === 'manage' ? 'block' : 'none';
+            
+            if (tab === 'manage') {
+                loadParentOpportunities();
+            }
+        }
+
+        function showVillagerTab(tab) {
+            document.querySelectorAll('#villagerDashboard .tab-buttons button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('availableTab').style.display = tab === 'available' ? 'block' : 'none';
+            document.getElementById('myClaimsTab').style.display = tab === 'myclaims' ? 'block' : 'none';
+            
+            if (tab === 'available') {
+                loadAvailableOpportunities();
+            } else {
+                loadMyClaimedOpportunities();
+            }
+        }
+
+        function createOpportunity() {
+            const type = document.querySelector('input[name="sittingType"]:checked').value;
+            const childName = document.getElementById('childName').value.trim();
+            const date = document.getElementById('sitDate').value;
+            const time = document.getElementById('sitTime').value.trim();
+            const notes = document.getElementById('sitNotes').value.trim();
+
+            if (!childName || !date || !time) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const opportunity = {
+                id: Date.now(),
+                parentCode: currentUser.code,
+                parentName: currentUser.name,
+                type: type,
+                childName: childName,
+                date: date,
+                time: time,
+                notes: notes,
+                claimedBy: null,
+                createdAt: new Date().toISOString()
+            };
+
+            opportunities.push(opportunity);
+            localStorage.setItem('villageOpportunities', JSON.stringify(opportunities));
+
+            // Clear form
+            document.getElementById('childName').value = '';
+            document.getElementById('sitDate').value = '';
+            document.getElementById('sitTime').value = '';
+            document.getElementById('sitNotes').value = '';
+
+            alert('Opportunity posted! Your village will be notified.');
+            showParentTab('manage');
+        }
+
+        function loadParentOpportunities() {
+            const container = document.getElementById('parentOpportunities');
+            const myOpps = opportunities.filter(o => o.parentCode === currentUser.code);
+
+            if (myOpps.length === 0) {
+                container.innerHTML = '<div class="empty-state">No opportunities posted yet.<br>Create one to get started!</div>';
+                return;
+            }
+
+            container.innerHTML = myOpps.map(opp => `
+                <div class="opportunity-card">
+                    <div class="opportunity-header">
+                        <div class="opportunity-title">${opp.childName}</div>
+                        <span class="opportunity-type">${opp.type === 'baby' ? '👶 Baby' : '🐾 Pet'} Sitting</span>
+                    </div>
+                    <div class="opportunity-details">
+                        <div class="detail-line">
+                            <span class="detail-label">📅 Date:</span> ${new Date(opp.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                        </div>
+                        <div class="detail-line">
+                            <span class="detail-label">🕐 Time:</span> ${opp.time}
+                        </div>
+                        ${opp.notes ? `<div class="detail-line"><span class="detail-label">📝 Notes:</span> ${opp.notes}</div>` : ''}
+                    </div>
+                    <div class="sitter-status">
+                        ${opp.claimedBy ? 
+                            `<div class="claimed-by">✓ Claimed by ${opp.claimedBy}</div>` : 
+                            `<div class="available">○ Waiting for a village member</div>`
+                        }
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <button onclick="deleteOpportunity(${opp.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadAvailableOpportunities() {
+            const container = document.getElementById('availableOpportunities');
+            const available = opportunities.filter(o => 
+                o.parentCode === currentUser.code && !o.claimedBy
+            );
+
+            if (available.length === 0) {
+                container.innerHTML = '<div class="empty-state">No sitting opportunities available right now.<br>Check back later!</div>';
+                return;
+            }
+
+            container.innerHTML = available.map(opp => `
+                <div class="opportunity-card">
+                    <div class="opportunity-header">
+                        <div class="opportunity-title">${opp.childName}</div>
+                        <span class="opportunity-type">${opp.type === 'baby' ? '👶 Baby' : '🐾 Pet'} Sitting</span>
+                    </div>
+                    <div class="opportunity-details">
+                        <div class="detail-line">
+                            <span class="detail-label">👤 Parent:</span> ${opp.parentName}
+                        </div>
+                        <div class="detail-line">
+                            <span class="detail-label">📅 Date:</span> ${new Date(opp.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                        </div>
+                        <div class="detail-line">
+                            <span class="detail-label">🕐 Time:</span> ${opp.time}
+                        </div>
+                        ${opp.notes ? `<div class="detail-line"><span class="detail-label">📝 Notes:</span> ${opp.notes}</div>` : ''}
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <button onclick="claimOpportunity(${opp.id})">I Can Help!</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadMyClaimedOpportunities() {
+            const container = document.getElementById('myClaimedOpportunities');
+            const myClaims = opportunities.filter(o => o.claimedBy === currentUser.name);
+
+            if (myClaims.length === 0) {
+                container.innerHTML = '<div class="empty-state">You haven\'t claimed any sitting opportunities yet.<br>Check the Available tab!</div>';
+                return;
+            }
+
+            container.innerHTML = myClaims.map(opp => `
+                <div class="opportunity-card">
+                    <div class="opportunity-header">
+                        <div class="opportunity-title">${opp.childName}</div>
+                        <span class="opportunity-type">${opp.type === 'baby' ? '👶 Baby' : '🐾 Pet'} Sitting</span>
+                    </div>
+                    <div class="opportunity-details">
+                        <div class="detail-line">
+                            <span class="detail-label">👤 Parent:</span> ${opp.parentName}
+                        </div>
+                        <div class="detail-line">
+                            <span class="detail-label">📅 Date:</span> ${new Date(opp.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                        </div>
+                        <div class="detail-line">
+                            <span class="detail-label">🕐 Time:</span> ${opp.time}
+                        </div>
+                        ${opp.notes ? `<div class="detail-line"><span class="detail-label">📝 Notes:</span> ${opp.notes}</div>` : ''}
+                    </div>
+                    <div class="sitter-status">
+                        <div class="claimed-by">✓ You're committed to this sitting</div>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <button class="secondary" onclick="cancelClaim(${opp.id})">Cancel (Notify Others)</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function claimOpportunity(id) {
+            const opp = opportunities.find(o => o.id === id);
+            if (opp && !opp.claimedBy) {
+                opp.claimedBy = currentUser.name;
+                localStorage.setItem('villageOpportunities', JSON.stringify(opportunities));
+                showNotification(`You've committed to sitting for ${opp.childName}!`);
+                loadAvailableOpportunities();
+            }
+        }
+
+        function cancelClaim(id) {
+            if (!confirm('Are you sure you want to cancel? Other village members will be notified.')) {
+                return;
+            }
+
+            const opp = opportunities.find(o => o.id === id);
+            if (opp) {
+                opp.claimedBy = null;
+                localStorage.setItem('villageOpportunities', JSON.stringify(opportunities));
+                showNotification(`You've cancelled sitting for ${opp.childName}. Other members have been notified.`);
+                loadMyClaimedOpportunities();
+            }
+        }
+
+        function deleteOpportunity(id) {
+            if (!confirm('Are you sure you want to delete this opportunity?')) {
+                return;
+            }
+
+            opportunities = opportunities.filter(o => o.id !== id);
+            localStorage.setItem('villageOpportunities', JSON.stringify(opportunities));
+            loadParentOpportunities();
+        }
+
+        function showNotification(message) {
+            const container = document.getElementById('notifications');
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.textContent = '🔔 ' + message;
+            container.appendChild(notif);
+
+            setTimeout(() => {
+                notif.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
